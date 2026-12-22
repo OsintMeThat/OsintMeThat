@@ -53,6 +53,8 @@
 
   var drop = document.querySelector('form[data-contribute]');
   if (drop && window.fetch && window.Promise) contribute(drop);
+  var ask = document.querySelector('form[data-scout]');
+  if (ask && window.fetch) scout(ask);
 
   if (window.fetch && window.Promise) extras();
 
@@ -212,6 +214,63 @@
         })
         .then(function () {
           // a Turnstile token serves one /start: a fresh one for the next send
+          token = '';
+          if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+          ready();
+        });
+    });
+  }
+
+  // The Azimut page's request for the full Scout. The robot check loads once the reader starts the form,
+  // so that reading the page asks Cloudflare's check nothing.
+  function scout(form) {
+    var worker = (form.dataset.worker || '').replace(/\/+$/, '');
+    var send = form.querySelector('button[type=submit]');
+    var state = form.querySelector('.state');
+    var slot = form.querySelector('[data-turnstile]');
+    var token = '', widget = null, asked = false;
+    if (!worker || !form.dataset.sitekey) return;
+    function say(words, bad) { state.textContent = words; state.classList.toggle('bad', !!bad); }
+    function ready() { send.disabled = !token; }
+    window.osmScoutReady = function () {
+      slot.textContent = '';
+      widget = window.turnstile.render(slot, {
+        sitekey: form.dataset.sitekey,
+        callback: function (t) { token = t; ready(); },
+        'expired-callback': function () { token = ''; ready(); },
+        'error-callback': function () { token = ''; ready(); say('The robot check did not load. Reload the page to try again.', true); }
+      });
+    };
+    form.addEventListener('focusin', function () {
+      if (asked) return;
+      asked = true;
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=osmScoutReady';
+      script.async = true;
+      script.onerror = function () { say('The robot check did not load. Reload the page to try again.', true); };
+      document.head.appendChild(script);
+    });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!token) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var f = form.elements;
+      send.disabled = true;
+      say('Sending…');
+      fetch(worker + '/scout', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: f.who.value.trim(), email: f.email.value.trim(), account: f.account.value.trim(),
+          work: f.work.value.trim(), about: f.about.value.trim(), why: f.why.value.trim(), token: token })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            if (!r.ok) throw new Error(data.error || 'The request was not taken (' + r.status + '). Try again later.');
+            form.reset();
+            say('Received. The answer comes by e-mail. Your receipt: ' + data.id);
+          });
+        })
+        .catch(function (err) { say(err instanceof TypeError ? 'It could not be sent: check your connection and try again.' : err.message, true); })
+        .then(function () {
           token = '';
           if (widget !== null && window.turnstile) window.turnstile.reset(widget);
           ready();

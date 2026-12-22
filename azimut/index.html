@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src 'self' https://www.youtube-nocookie.com https://www.instagram.com https://www.google.com https://osintmethat.github.io; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; connect-src 'self' https://submit.osintmethat.com https://9b976a27595955aac940f06a68ea79c3.eu.r2.cloudflarestorage.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com 'self' https://www.youtube-nocookie.com https://www.instagram.com https://www.google.com https://osintmethat.github.io; base-uri 'self'; form-action 'none'">
 <title>Azimut – OSINT Me That</title>
 <meta name="description" content="The OSINT workspace that runs on your machine: free, open source, Windows, macOS and Linux.">
 <link rel="canonical" href="https://osintmethat.com/azimut/">
 <link rel="icon" href="/theme/icon.png">
 <link rel="apple-touch-icon" href="/theme/icon.png">
 <link rel="alternate" type="application/rss+xml" title="OSINT Me That" href="/feed.xml">
-<link rel="stylesheet" href="/theme/site.css?v=da7aa751f4">
-<script src="/theme/site.js?v=da7aa751f4" defer></script>
+<link rel="stylesheet" href="/theme/site.css?v=9428de4b73">
+<script src="/theme/site.js?v=9428de4b73" defer></script>
 <meta property="og:site_name" content="OSINT Me That">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Azimut">
@@ -90,7 +90,7 @@
 <p class="go"><a class="btn" href="https://github.com/OsintMeThat/azimut/releases/latest" rel="noopener">Download the latest version</a><a class="btn ghost" href="https://github.com/OsintMeThat/azimut" rel="noopener">Source on GitHub</a></p>
 </div>
 </div>
-<figure class="azhero"><picture><source srcset="/theme/demo.avif" type="image/avif"><img src="/theme/demo.gif" alt="Azimut 0.3.4: a dive from the globe to the ground in 3D, then a published article and its scrollytelling map, the same article written in the Notebook with its pages laid out beside, the ready-made site and osintmethat.com made with it, the passages of one video geolocated and made into a proof, the case&#x27;s layers on a web map and a thread previewed as X shows it" width="1280" height="720"></picture></figure>
+<figure class="azhero"><picture><source srcset="/theme/demo.avif" type="image/avif"><img src="/theme/demo.gif" alt="Azimut 0.3.5: the globe under the name, then a photo of an aircraft over an unnamed ground, the dry lake it shows outlined on the photo and on the imagery, the relief laid over it in Horizon and the sun moved until the shadows match, six roads drawn in Landmarks and laid on the ground they fit, the Scout plugin asked to break the answer, then the proof, a library, Compare, Timeline, Graph and Map plate" width="1280" height="720"></picture></figure>
 </div></section>
 <div class="wrap azsteps">
 <h2>From the first video to the published map</h2>
@@ -104,6 +104,43 @@
 <li><span class="n">02</span><b>With Python</b><span><code>pipx install azimut</code>, then <code>azimut</code>.</span></li>
 </ol>
 <p class="small">Each release changes a detail or two, so the full guide (first-run warnings, updates, building from source) lives with the code, in <a href="https://github.com/OsintMeThat/azimut#install-in-detail" rel="noopener">the README</a>, and stays current. Your cases live in a folder of their own: updating or removing Azimut never touches them.</p>
+</section>
+<section class="scout" id="scout"><h2>Scout, the assistant</h2>
+<p>Scout is an optional plugin that works beside you in Azimut: it reads the open case, does what you ask and marks what it adds as its own.</p>
+<div class="scout-plan"><p class="lead"><b>Works with your Claude or ChatGPT subscription</b></p>
+<ul><li><b>Claude</b> Pro or higher, through Claude Code</li><li><b>ChatGPT</b> any plan that includes Codex</li></ul>
+<p>Scout is free, and there is no API key to copy. Azimut works the same without it.</p></div>
+<p class="go"><a class="btn" href="/azimut/scout.azimut-plugin.zip" download>Download Scout 0.13.2</a><span class="small">222 KB · Windows, macOS, Linux</span></p>
+<ol class="steps three">
+<li><span class="n">01</span><b>Download it</b><span>One small file, kept as it is: a <code>.zip</code> you do not open.</span></li>
+<li><span class="n">02</span><b>Install it</b><span>In Azimut 0.3.5 or newer: Settings › Plugins › <b class="ui">Install a plugin…</b>, then pick the file.</span></li>
+<li><span class="n">03</span><b>Use your subscription</b><span>Open the Scout bubble, choose Claude or ChatGPT, and sign in as it explains.</span></li>
+</ol>
+<div class="scout-two">
+<div><h3>Scout</h3><p>Does what you ask in Azimut, teaches you its tools, tests your hypotheses and helps you check a place you already have in mind.</p></div>
+<div><h3>Full Scout</h3><p>Adds Geolocate, for the images and videos that are hard to place, and works beside any web page, in the browser extension. It is given on request, to analysts who say who they are and what it is for.</p></div>
+</div>
+<form class="drop scout-ask" id="full-scout" data-scout data-worker="https://submit.osintmethat.com" data-sitekey="0x4AAAAAAGMCBjkofXqNeTY3" novalidate>
+<h3>Ask for the full Scout</h3>
+<div class="scout-what"><p>The same assistant, with <b>Geolocate</b>: it looks for where a difficult image or video was filmed, when there is no sign to read and no landmark anyone knows.</p>
+<ul>
+<li>It reads the footage for clues, then searches the area from above, along its roads and by its skyline.</li>
+<li>It measures the scene and compares it with satellite imagery.</li>
+<li>It proposes a place with its reasons. It can be wrong or find nothing, so the last check is yours.</li>
+</ul></div>
+<div class="pair">
+<label class="field"><span>Name<span class="req" aria-hidden="true">*</span></span><input name="who" required maxlength="80" autocomplete="name"><small>Or the one you work under.</small></label>
+<label class="field"><span>Email<span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required maxlength="254" autocomplete="email"><small>For the answer only.</small></label>
+</div>
+<label class="field"><span>Your account on a social network<span class="req" aria-hidden="true">*</span></span><input name="account" required maxlength="300" placeholder="X, Bluesky, LinkedIn, Telegram…"><small>You get a message there first, to confirm the request is yours. Leave its messages open.</small></label>
+<label class="field"><span>Your work<span class="req" aria-hidden="true">*</span></span><textarea name="work" rows="2" required maxlength="1000"></textarea><small>Links to one or two geolocations you published. Journalist? Your articles, or your press card's number and issuer.</small></label>
+<label class="field"><span>Who you are<span class="req" aria-hidden="true">*</span></span><textarea name="about" rows="3" required maxlength="1000"></textarea></label>
+<label class="field"><span>What you would use it for<span class="req" aria-hidden="true">*</span></span><textarea name="why" rows="4" required maxlength="2000"></textarea></label>
+<div class="turnstile" data-turnstile><span>A short check that you are not a robot appears here once you start.</span></div>
+<p class="go"><button class="btn" type="submit" disabled>Send the request</button><span class="state" aria-live="polite"></span></p>
+<p class="small">Kept 90 days, then deleted. <a href="/privacy/">Privacy</a></p>
+<noscript><p class="small">Sending a request needs JavaScript. You can write to <a href="mailto:osintmethat@proton.me">osintmethat@proton.me</a> instead.</p></noscript>
+</form>
 </section>
 <section><h2>Made with it</h2>
 <p>The <a href="/maps/">maps on this site</a> and the recent investigations, like <a href="/bab-el-mandab-2026/">the fall of the Bab al-Mandab front</a>.</p>
